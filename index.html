@@ -80,7 +80,34 @@ textarea{width:100%;min-height:90px;font-size:16px;padding:10px;margin:10px 0;ba
 <p class="sub" id="un"></p><p id="q"></p><p class="sub" id="how" hidden>古いものから順にタップします。もう一度タップすると取り消せます。</p><div id="opts"></div><p id="chk" hidden><button class="go" id="bChk">答え合わせをする</button></p>
 <div id="fb" aria-live="polite" hidden><h2 id="res"></h2><p id="ex"></p><p class="sub" id="nt"></p><div class="row"><button class="go" id="bNext">次へ</button><button id="bLuck">自信がないのでノートに入れる</button></div></div>
 </div>
-<div id="end" hidden><h2 id="eH"></h2><p id="eT" style="margin:12px 0 22px"></p><div id="eL"></div><p style="margin-top:22px"><button class="go" id="bHome">はじめの画面へ</button></p></div>
+<style>
+#win{margin:0 0 26px;background:#ffd34d;color:#17202e;border-radius:8px;overflow:hidden;text-align:center;padding:22px 14px 0}
+#win p{font:400 clamp(24px,6vw,38px)/1.35 "Shippori Antique B1","Hiragino Sans",sans-serif}#win span{display:inline-block}
+#win svg{display:block;overflow:visible;width:100%;max-width:560px;margin:auto}
+.run{animation:hop .32s ease-in-out infinite alternate}.wind{animation:wind .5s linear infinite}
+@keyframes hop{to{transform:translateY(-12px)}}@keyframes wind{from{transform:translateX(30px)}to{transform:translateX(-40px)}}
+</style>
+<div id="end" hidden>
+<div id="win" hidden><p><span>自分やるやん！</span><span>爆速で全問正解やん！</span></p>
+<svg viewBox="0 0 560 330" role="img" aria-label="両目の入っただるまが、砂ぼこりを上げて全力で走っている絵">
+<path d="M-600 296h1760v34H-600z" fill="#e0a92a"/>
+<g class="wind" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M40 90h110M10 140h130M50 190h90M20 235h100"/></g>
+<g fill="#fff3cf"><circle cx="70" cy="282" r="26"/><circle cx="112" cy="268" r="32"/><circle cx="156" cy="284" r="24"/><circle cx="34" cy="292" r="16"/></g>
+<g class="run">
+<g fill="none" stroke="#17202e" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M268 226l-44 22-46-22"/><path d="M328 228l50 14-6 42"/></g>
+<path d="M186 208l-24 34-14-10 20-34zM360 276h46q10 14-4 20h-46z" fill="#fff" stroke="#17202e" stroke-width="5" stroke-linejoin="round"/>
+<g transform="rotate(12 300 140)">
+<path d="M300 28c70 0 112 48 112 110s-46 104-112 104-112-42-112-104S230 28 300 28z" fill="#c8202f"/>
+<path d="M200 186c22 38 58 56 100 56s78-18 100-56c-60 26-140 26-200 0z" fill="#98131f"/>
+<ellipse cx="312" cy="134" rx="78" ry="58" fill="#ffe9d2"/>
+<path d="M250 100q24-24 48-4M326 96q26-20 50 6" stroke="#17202e" stroke-width="12" stroke-linecap="round" fill="none"/>
+<circle cx="280" cy="128" r="17" fill="#fff"/><circle cx="346" cy="128" r="17" fill="#fff"/><circle cx="285" cy="128" r="10" fill="#17202e"/><circle cx="351" cy="128" r="10" fill="#17202e"/>
+<path d="M284 156q30 34 60 0z" fill="#98131f"/>
+<path d="M222 172q-14 24 8 40M386 172q12 24-10 40" stroke="#ffd34d" stroke-width="8" stroke-linecap="round" fill="none"/>
+<path d="M208 74q92-44 184 0l8 24q-100-46-200 0z" fill="#fff"/><path d="M206 80l-58-26 10 28-36 6 80 14z" fill="#fff"/>
+<text x="300" y="75" text-anchor="middle" font-size="25" font-weight="700" fill="#c8202f" font-family="Hiragino Sans,Noto Sans JP,sans-serif">合格</text>
+<text x="300" y="224" text-anchor="middle" font-size="34" font-weight="700" fill="#ffd34d" font-family="Hiragino Sans,Noto Sans JP,sans-serif">福</text>
+</g></g></svg></div><h2 id="eH"></h2><p id="eT" style="margin:12px 0 22px"></p><div id="eL"></div><p style="margin-top:22px"><button class="go" id="bHome">はじめの画面へ</button></p></div>
 </main>
 <script>
 {
@@ -169,7 +196,8 @@ function answer(i) {
 function finish() {
   const r = S.run, bad = r.bad.map(x => by[x]).filter(Boolean);
   $('eH').textContent = `${r.ids.length}問中 ${r.ok}問正解`;
-  $('eT').textContent = bad.length ? '間違えた問題は復習ノートに入っています。解説を読んでから、今日のうちにもう一度解いてみましょう。' : '全問正解です。';
+  $('win').hidden = r.ok !== r.ids.length;
+  $('eT').textContent = bad.length ? '間違えた問題は復習ノートに入っています。解説を読んでから、今日のうちにもう一度解いてみましょう。' : '';
   $('eL').innerHTML = bad.map(item).join(''); S.run = null; save(); show('end');
 }
 $('units').onclick = e => { const b = e.target.closest('button'); if (b) start(Q.filter(q => q.unit === b.dataset.u)); };
