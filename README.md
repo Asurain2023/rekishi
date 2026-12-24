@@ -1,0 +1,1 @@
+# kindaishi-note
