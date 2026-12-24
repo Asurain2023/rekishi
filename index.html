@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>近代史の復習ノート</title>
-<meta name="claude:search" content="中学生の高校入試対策クイズ。明治後半から第二次世界大戦前までの歴史を四択で解く。間違えた問題は復習ノートにたまり、日をあけて3回正解すると卒業する。赤い空と黒い蒸気船の絵が目印の、日本史・一問一答の学習サイト。">
+<meta name="claude:search" content="中学生の高校入試対策クイズ。明治後半から第二次世界大戦前までの歴史を四択と年代の並べ替えで解く。間違えた問題は復習ノートにたまり、日をあけて3回正解すると卒業する。赤い空と黒い蒸気船の絵が目印の、日本史・一問一答の学習サイト。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Antique+B1&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <style>
 :root{--bg:#fff;--ink:#17202e;--sub:#566072;--line:#cfd4dc;--soft:#f1f3f6;--sea:#17305c;--on:#fff;--red:#bd1c2b;--ok:#0b6b57;--okbg:#e0f3ed;--ngbg:#fce6e7}
@@ -60,7 +60,7 @@ textarea{width:100%;min-height:90px;font-size:16px;padding:10px;margin:10px 0;ba
 </style>
 <div id="home" hidden>
 <section class="due"><h2>今日の復習</h2><p><b id="dueN">0</b> 問 <span class="sub" id="dueT"></span></p>
-<div class="row"><button class="go" id="bDue">復習を始める</button><button id="bTen">おまかせ10問</button></div></section>
+<div class="row"><button class="go" id="bDue">復習を始める</button><button id="bTen">おまかせ10問</button><button id="bOrd">並べ替えだけ解く</button></div></section>
 <section><h2>単元を選ぶ</h2><p class="sub">棒は、最後に解いたとき正解だった問題の割合です。</p><div id="units"></div></section>
 <section><h2>復習ノート</h2><p class="sub">間違えた問題が自動でたまります。復習で正解すると次は翌日、その次は3日後に出ます。3回続けて正解すると卒業です。</p>
 <div id="note"></div><p style="margin-top:14px"><button id="bAll">ノートの問題を全部練習する</button></p></section>
@@ -72,11 +72,12 @@ textarea{width:100%;min-height:90px;font-size:16px;padding:10px;margin:10px 0;ba
 #q{font-size:clamp(20px,3.4vw,25px);line-height:1.6;margin:6px 0 22px}
 #opts{display:grid;gap:10px}#opts button{text-align:left;color:var(--ink);border-color:var(--line);font-weight:400;font-size:17px}
 #opts button:disabled{opacity:1}#opts .hit{background:var(--okbg);border-color:var(--ok);font-weight:700}#opts .miss{background:var(--ngbg);border-color:var(--red)}
+#how{margin:-12px 0 14px}#chk{margin-top:14px}#opts .o{display:flex;gap:12px;align-items:center}.o i{flex:none;width:32px;height:32px;border:2px solid var(--sub);border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700}#opts .on{border-color:var(--sea)}.on i{background:var(--sea);border-color:var(--sea);color:var(--on)}.o small{margin-left:auto;flex:none;font-size:14px;font-weight:700}
 #fb{margin-top:22px;display:grid;gap:12px}#fb h2{font-size:26px}
 </style>
 <div id="play" hidden>
 <div class="top"><span id="pos"></span><button id="bQuit">やめる</button></div>
-<p class="sub" id="un"></p><p id="q"></p><div id="opts"></div>
+<p class="sub" id="un"></p><p id="q"></p><p class="sub" id="how" hidden>古いものから順にタップします。もう一度タップすると取り消せます。</p><div id="opts"></div><p id="chk" hidden><button class="go" id="bChk">答え合わせをする</button></p>
 <div id="fb" aria-live="polite" hidden><h2 id="res"></h2><p id="ex"></p><p class="sub" id="nt"></p><div class="row"><button class="go" id="bNext">次へ</button><button id="bLuck">自信がないのでノートに入れる</button></div></div>
 </div>
 <div id="end" hidden><h2 id="eH"></h2><p id="eT" style="margin:12px 0 22px"></p><div id="eL"></div><p style="margin-top:22px"><button class="go" id="bHome">はじめの画面へ</button></p></div>
@@ -126,26 +127,41 @@ function home() {
   show('home');
 }
 function start(list) { if (!list.length) return; S.run = { ids: mix(list).map(q => q.id), i: 0, ok: 0, bad: [] }; save(); ask(); }
-let cur, opts;
+// 不正解の選択肢が空で、正解に「→」がある問題は、並べ替え問題になる
+const isOrd = q => !q.wrong1 && q.answer.includes('→');
+let cur, opts, pick = [];
 function ask() {
   const r = S.run; if (r.i >= r.ids.length) return finish();
   cur = by[r.ids[r.i]]; if (!cur) { r.i++; return ask(); }
-  opts = mix([cur.answer, cur.wrong1, cur.wrong2, cur.wrong3].filter(Boolean));
+  const o = isOrd(cur); pick = [];
+  if (o) { const a = cur.answer.split('→'); do opts = mix(a); while (opts.join('→') === cur.answer); }
+  else opts = mix([cur.answer, cur.wrong1, cur.wrong2, cur.wrong3].filter(Boolean));
+  $('how').hidden = $('chk').hidden = !o; $('bChk').disabled = true;
   $('pos').textContent = `${r.i + 1} / ${r.ids.length}問`; $('un').textContent = cur.unit; $('q').textContent = cur.question;
-  $('opts').innerHTML = opts.map((o, i) => `<button data-i="${i}">${esc(o)}</button>`).join(''); $('fb').hidden = true; show('play');
+  $('opts').innerHTML = opts.map((t, i) => o ? `<button class="o" data-i="${i}" aria-pressed="false"><i></i><span>${esc(t)}</span></button>` : `<button data-i="${i}">${esc(t)}</button>`).join(''); $('fb').hidden = true; show('play');
+}
+function tap(i) {
+  if (!$('fb').hidden) return;
+  if (!isOrd(cur)) return answer(i);
+  pick = pick.includes(i) ? pick.filter(x => x !== i) : [...pick, i];
+  [...$('opts').children].forEach((b, k) => { const n = pick.indexOf(k); b.classList.toggle('on', n >= 0); b.setAttribute('aria-pressed', n >= 0); b.firstChild.textContent = n >= 0 ? n + 1 : ''; });
+  $('bChk').disabled = pick.length < opts.length;
 }
 function answer(i) {
   if (!$('fb').hidden) return;
-  const r = S.run, id = cur.id, good = opts[i] === cur.answer, t = S.stat[id] ||= { n: 0, miss: 0 }, n = S.note[id]; let m = '';
+  const o = isOrd(cur), mine = o ? pick.map(k => opts[k]).join('→') : opts[i];
+  const r = S.run, id = cur.id, good = mine === cur.answer, t = S.stat[id] ||= { n: 0, miss: 0 }, n = S.note[id]; let m = '';
   t.n++; t.good = good;
   if (good) { r.ok++;
     if (n && n.due <= day()) { n.s++;
       if (n.s >= 3) { delete S.note[id]; S.grad[id] = 1; m = '3回続けて正解。ノートから卒業です。'; }
       else { n.due = day(n.s === 1 ? 1 : 3); m = `続けて正解 ${n.s}/3。次は${n.s === 1 ? '明日' : '3日後'}に出します。`; } }
     else if (n) m = '次の復習日まで日をあけて、もう一度確かめましょう。';
-  } else { t.miss++; t.last = opts[i]; S.note[id] = { s: 0, due: day() }; delete S.grad[id]; r.bad.push(id); m = '復習ノートに入れました。'; }
+  } else { t.miss++; t.last = mine; S.note[id] = { s: 0, due: day() }; delete S.grad[id]; r.bad.push(id); m = '復習ノートに入れました。'; }
   r.i++; save();
-  [...$('opts').children].forEach((b, k) => { b.disabled = true; if (opts[k] === cur.answer) { b.className = 'hit'; b.prepend('○ '); } else if (k === i) { b.className = 'miss'; b.prepend('× '); } });
+  if (o) { const a = cur.answer.split('→'); $('how').hidden = $('chk').hidden = true;
+    [...$('opts').children].forEach((b, k) => { const c = a.indexOf(opts[k]), hit = pick[c] === k; b.disabled = true; b.className = 'o ' + (hit ? 'hit' : 'miss'); b.insertAdjacentHTML('beforeend', `<small>${hit ? '○' : '× 正しくは' + (c + 1) + '番'}</small>`); }); }
+  else [...$('opts').children].forEach((b, k) => { b.disabled = true; if (opts[k] === cur.answer) { b.className = 'hit'; b.prepend('○ '); } else if (k === i) { b.className = 'miss'; b.prepend('× '); } });
   $('res').textContent = good ? '正解' : '残念、不正解'; $('ex').textContent = cur.explanation; $('nt').textContent = m;
   $('bLuck').hidden = !good; $('bNext').textContent = r.i < r.ids.length ? '次へ' : '結果を見る'; $('fb').hidden = false;
   $('bNext').focus({ preventScroll: true }); $('fb').scrollIntoView({ block: 'nearest' });
@@ -157,18 +173,21 @@ function finish() {
   $('eL').innerHTML = bad.map(item).join(''); S.run = null; save(); show('end');
 }
 $('units').onclick = e => { const b = e.target.closest('button'); if (b) start(Q.filter(q => q.unit === b.dataset.u)); };
-$('opts').onclick = e => { const b = e.target.closest('button'); if (b) answer(+b.dataset.i); };
+$('opts').onclick = e => { const b = e.target.closest('button'); if (b) tap(+b.dataset.i); };
+$('bChk').onclick = () => answer();
+$('bOrd').onclick = () => start(top(Q.filter(isOrd), 10));
 $('bDue').onclick = () => start(dueQ());
 $('bAll').onclick = () => start(noted());
-// まだ解いていない問題を優先し、残りは間違いの割合が高いものから選ぶ
-$('bTen').onclick = () => { const w = q => { const t = S.stat[q.id]; return t ? t.miss / t.n : 2; }; start(mix(Q).sort((a, b) => w(b) - w(a)).slice(0, 10)); };
+// まだ解いていない問題を優先し、残りは間違いの割合が高いものから選ぶ。10問のうち4問は並べ替え
+const top = (list, n) => { const w = q => { const t = S.stat[q.id]; return t ? t.miss / t.n : 2; }; return mix(list).sort((a, b) => w(b) - w(a)).slice(0, n); };
+$('bTen').onclick = () => { const a = top(Q.filter(isOrd), 4); start([...a, ...top(Q.filter(q => !isOrd(q)), 10 - a.length)]); };
 $('bNext').onclick = ask; $('bQuit').onclick = home; $('bHome').onclick = home;
 $('bLuck').onclick = () => { S.note[cur.id] = { s: 0, due: day() }; delete S.grad[cur.id]; save(); $('nt').textContent = '復習ノートに入れました。'; $('bLuck').hidden = true; };
 $('bOut').onclick = async () => { const c = $('code'); c.value = JSON.stringify({ stat: S.stat, note: S.note, grad: S.grad }); c.select(); try { await navigator.clipboard.writeText(c.value); $('ioMsg').textContent = 'コピーしました。'; } catch (e) { $('ioMsg').textContent = '上の文字を全部選んでコピーしてください。'; } };
 $('bIn').onclick = () => { try { const o = JSON.parse($('code').value); if (!o.stat || !o.note) throw 0;
     const n = clean(o); for (const k in n.note) if (typeof n.note[k]?.due !== 'string') delete n.note[k];
     S = n; home(); $('ioMsg').textContent = '読みこみました。'; } catch (e) { $('ioMsg').textContent = '記録の文字が正しくありません。全部コピーできているか確かめてください。'; } };
-addEventListener('keydown', e => { if (!$('play').hidden && $('fb').hidden && /^[1-4]$/.test(e.key) && opts[e.key - 1]) answer(e.key - 1); });
+addEventListener('keydown', e => { if (!$('play').hidden && $('fb').hidden && /^[1-9]$/.test(e.key) && opts[e.key - 1]) tap(e.key - 1); });
 fetch(SOURCE).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => { Q = csv(t); if (!Q.length) throw 0; by = Object.fromEntries(Q.map(q => [q.id, q])); $('msg').hidden = true; if (S.run && S.run.i < S.run.ids.length) ask(); else home(); })
 .catch(() => { $('msg').textContent = '問題を読みこめませんでした。index.html と questions.csv が同じ場所にあるか確かめて、ページを開き直してください。'; });
 }
