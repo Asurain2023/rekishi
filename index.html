@@ -84,7 +84,7 @@ textarea{width:100%;min-height:90px;font-size:16px;padding:10px;margin:10px 0;ba
 {
 // 問題の読みこみ先。Googleスプレッドシートを「ウェブに公開（CSV）」したURLに変えることもできます。
 const SOURCE = 'questions.csv';
-const KEY = 'kindaishi-note-v1';
+const KEY = 'rekishi-note-v1';
 const $ = i => document.getElementById(i);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };

@@ -2,7 +2,7 @@
 
 中学生の高校入試対策用、四択クイズのサイトです。範囲は明治後半から第二次世界大戦の前までです。
 
-公開ページ: https://asurain2023.github.io/kindaishi-note/
+公開ページ: https://asurain2023.github.io/rekishi/
 
 ## 問題の増やし方
 
