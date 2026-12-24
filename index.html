@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>近代史の復習ノート</title>
-<meta name="claude:search" content="中学生の高校入試対策クイズ。明治後半から第二次世界大戦前までの歴史を四択と年代の並べ替えで解く。間違えた問題は復習ノートにたまり、日をあけて3回正解すると卒業する。赤い空と黒い蒸気船の絵が目印の、日本史・一問一答の学習サイト。">
+<meta name="claude:search" content="中学生の高校入試対策クイズ。明治後半から第二次世界大戦前までの歴史を関西弁の四択と年代の並べ替えで解く。間違えた問題は復習ノートにたまり、日をあけて3回正解すると卒業する。赤い空と黒い蒸気船の絵が目印の、日本史・一問一答の学習サイト。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Antique+B1&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <style>
 :root{--bg:#fff;--ink:#17202e;--sub:#566072;--line:#cfd4dc;--soft:#f1f3f6;--sea:#17305c;--on:#fff;--red:#bd1c2b;--ok:#0b6b57;--okbg:#e0f3ed;--ngbg:#fce6e7}
@@ -46,7 +46,7 @@ body.play header{display:none}
 <div><h1>近代史の復習ノート</h1><p>明治後半から第二次世界大戦の前まで</p></div>
 </header>
 <main>
-<p id="msg" role="status">問題を読みこんでいます。</p>
+<p id="msg" role="status">問題を読みこんでるで。ちょっと待ってな。</p>
 <style>
 #home section{margin-bottom:36px}
 .due{background:var(--soft);padding:20px;border-radius:8px;display:grid;gap:14px}
@@ -60,11 +60,11 @@ textarea{width:100%;min-height:90px;font-size:16px;padding:10px;margin:10px 0;ba
 </style>
 <div id="home" hidden>
 <section class="due"><h2>今日の復習</h2><p><b id="dueN">0</b> 問 <span class="sub" id="dueT"></span></p>
-<div class="row"><button class="go" id="bDue">復習を始める</button><button id="bTen">おまかせ10問</button><button id="bOrd">並べ替えだけ解く</button></div></section>
-<section><h2>単元を選ぶ</h2><p class="sub">棒は、最後に解いたとき正解だった問題の割合です。</p><div id="units"></div></section>
-<section><h2>復習ノート</h2><p class="sub">間違えた問題が自動でたまります。復習で正解すると次は翌日、その次は3日後に出ます。3回続けて正解すると卒業です。</p>
-<div id="note"></div><p style="margin-top:14px"><button id="bAll">ノートの問題を全部練習する</button></p></section>
-<section><details><summary>記録を別の端末に移す</summary><p>記録はこの端末のブラウザだけに保存されます。文字をコピーして、別の端末の同じ欄に貼りつけると引きつげます。</p>
+<div class="row"><button class="go" id="bDue">復習やるで</button><button id="bTen">おまかせ10問</button><button id="bOrd">並べ替えだけやる</button></div></section>
+<section><h2>どの単元いく？</h2><p class="sub">棒は、最後に解いたとき正解やった問題の割合やで。</p><div id="units"></div></section>
+<section><h2>復習ノート</h2><p class="sub">間違えた問題は勝手にたまっていくで。復習で正解したら次は明日、その次は3日後に出るわ。3回続けて正解したら卒業や。</p>
+<div id="note"></div><p style="margin-top:14px"><button id="bAll">ノートの問題を全部やる</button></p></section>
+<section><details><summary>記録を別の端末に移す</summary><p>記録はこの端末のブラウザだけに残るで。文字をコピーして、別の端末の同じ欄に貼りつけたら引きつげるわ。</p>
 <textarea id="code" aria-label="記録の文字"></textarea><div class="row"><button id="bOut">記録を書き出す</button><button id="bIn">この記録を読みこむ</button></div><p id="ioMsg" role="status"></p></details></section>
 </div>
 <style>
@@ -77,37 +77,17 @@ textarea{width:100%;min-height:90px;font-size:16px;padding:10px;margin:10px 0;ba
 </style>
 <div id="play" hidden>
 <div class="top"><span id="pos"></span><button id="bQuit">やめる</button></div>
-<p class="sub" id="un"></p><p id="q"></p><p class="sub" id="how" hidden>古いものから順にタップします。もう一度タップすると取り消せます。</p><div id="opts"></div><p id="chk" hidden><button class="go" id="bChk">答え合わせをする</button></p>
-<div id="fb" aria-live="polite" hidden><h2 id="res"></h2><p id="ex"></p><p class="sub" id="nt"></p><div class="row"><button class="go" id="bNext">次へ</button><button id="bLuck">自信がないのでノートに入れる</button></div></div>
+<p class="sub" id="un"></p><p id="q"></p><p class="sub" id="how" hidden>古いほうから順にタップしてな。もういっぺんタップしたら取り消せるで。</p><div id="opts"></div><p id="chk" hidden><button class="go" id="bChk">答え合わせや</button></p>
+<div id="fb" aria-live="polite" hidden><h2 id="res"></h2><p id="ex"></p><p class="sub" id="nt"></p><div class="row"><button class="go" id="bNext">次へ</button><button id="bLuck">まぐれやからノートに入れとく</button></div></div>
 </div>
 <style>
 #win{margin:0 0 26px;background:#ffd34d;color:#17202e;border-radius:8px;overflow:hidden;text-align:center;padding:22px 14px 0}
 #win p{font:400 clamp(24px,6vw,38px)/1.35 "Shippori Antique B1","Hiragino Sans",sans-serif}#win span{display:inline-block}
-#win svg{display:block;overflow:visible;width:100%;max-width:560px;margin:auto}
-.run{animation:hop .32s ease-in-out infinite alternate}.wind{animation:wind .5s linear infinite}
-@keyframes hop{to{transform:translateY(-12px)}}@keyframes wind{from{transform:translateX(30px)}to{transform:translateX(-40px)}}
+#win img{display:block;width:calc(100% + 28px);max-width:none;height:auto;margin:18px -14px 0}
 </style>
 <div id="end" hidden>
 <div id="win" hidden><p><span>自分やるやん！</span><span>爆速で全問正解やん！</span></p>
-<svg viewBox="0 0 560 330" role="img" aria-label="両目の入っただるまが、砂ぼこりを上げて全力で走っている絵">
-<path d="M-600 296h1760v34H-600z" fill="#e0a92a"/>
-<g class="wind" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M40 90h110M10 140h130M50 190h90M20 235h100"/></g>
-<g fill="#fff3cf"><circle cx="70" cy="282" r="26"/><circle cx="112" cy="268" r="32"/><circle cx="156" cy="284" r="24"/><circle cx="34" cy="292" r="16"/></g>
-<g class="run">
-<g fill="none" stroke="#17202e" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M268 226l-44 22-46-22"/><path d="M328 228l50 14-6 42"/></g>
-<path d="M186 208l-24 34-14-10 20-34zM360 276h46q10 14-4 20h-46z" fill="#fff" stroke="#17202e" stroke-width="5" stroke-linejoin="round"/>
-<g transform="rotate(12 300 140)">
-<path d="M300 28c70 0 112 48 112 110s-46 104-112 104-112-42-112-104S230 28 300 28z" fill="#c8202f"/>
-<path d="M200 186c22 38 58 56 100 56s78-18 100-56c-60 26-140 26-200 0z" fill="#98131f"/>
-<ellipse cx="312" cy="134" rx="78" ry="58" fill="#ffe9d2"/>
-<path d="M250 100q24-24 48-4M326 96q26-20 50 6" stroke="#17202e" stroke-width="12" stroke-linecap="round" fill="none"/>
-<circle cx="280" cy="128" r="17" fill="#fff"/><circle cx="346" cy="128" r="17" fill="#fff"/><circle cx="285" cy="128" r="10" fill="#17202e"/><circle cx="351" cy="128" r="10" fill="#17202e"/>
-<path d="M284 156q30 34 60 0z" fill="#98131f"/>
-<path d="M222 172q-14 24 8 40M386 172q12 24-10 40" stroke="#ffd34d" stroke-width="8" stroke-linecap="round" fill="none"/>
-<path d="M208 74q92-44 184 0l8 24q-100-46-200 0z" fill="#fff"/><path d="M206 80l-58-26 10 28-36 6 80 14z" fill="#fff"/>
-<text x="300" y="75" text-anchor="middle" font-size="25" font-weight="700" fill="#c8202f" font-family="Hiragino Sans,Noto Sans JP,sans-serif">合格</text>
-<text x="300" y="224" text-anchor="middle" font-size="34" font-weight="700" fill="#ffd34d" font-family="Hiragino Sans,Noto Sans JP,sans-serif">福</text>
-</g></g></svg></div><h2 id="eH"></h2><p id="eT" style="margin:12px 0 22px"></p><div id="eL"></div><p style="margin-top:22px"><button class="go" id="bHome">はじめの画面へ</button></p></div>
+<img src="cat.jpg" width="1200" height="720" alt="窓ぎわで気持ちよさそうに眠る、青い首輪の灰色の猫"></div><h2 id="eH"></h2><p id="eT" style="margin:12px 0 22px"></p><div id="eL"></div><p style="margin-top:22px"><button class="go" id="bHome">はじめの画面へ</button></p></div>
 </main>
 <script>
 {
@@ -147,10 +127,10 @@ function home() {
   S.run = null; save();
   const d = dueQ().length, all = noted();
   $('dueN').textContent = d; $('bDue').disabled = !d; $('bAll').hidden = !all.length;
-  $('dueT').textContent = `ノートに${all.length}問、卒業${Q.filter(q => S.grad[q.id]).length}問` + (noStore ? '（この画面では記録を保存できません）' : '');
+  $('dueT').textContent = `ノートに${all.length}問、卒業${Q.filter(q => S.grad[q.id]).length}問` + (noStore ? '（この画面やと記録を残されへんねん）' : '');
   $('units').innerHTML = [...new Set(Q.map(q => q.unit))].map(u => { const a = Q.filter(q => q.unit === u), k = a.filter(q => S.stat[q.id]?.good).length;
     return `<div class="unit"><span>${esc(u)} <span class="sub">${k}/${a.length}問</span></span><div class="bar"><i style="width:${k / a.length * 100}%"></i></div><button data-u="${esc(u)}" aria-label="${esc(u)}を解く">解く</button></div>`; }).join('');
-  $('note').innerHTML = all.length ? all.sort((a, b) => (S.stat[b.id]?.miss || 0) - (S.stat[a.id]?.miss || 0)).map(item).join('') : '<p style="margin-top:12px">まだ空です。まずは「おまかせ10問」で腕だめしをしましょう。</p>';
+  $('note').innerHTML = all.length ? all.sort((a, b) => (S.stat[b.id]?.miss || 0) - (S.stat[a.id]?.miss || 0)).map(item).join('') : '<p style="margin-top:12px">まだ空っぽや。まずは「おまかせ10問」で腕だめししてみ。</p>';
   show('home');
 }
 function start(list) { if (!list.length) return; S.run = { ids: mix(list).map(q => q.id), i: 0, ok: 0, bad: [] }; save(); ask(); }
@@ -181,15 +161,15 @@ function answer(i) {
   t.n++; t.good = good;
   if (good) { r.ok++;
     if (n && n.due <= day()) { n.s++;
-      if (n.s >= 3) { delete S.note[id]; S.grad[id] = 1; m = '3回続けて正解。ノートから卒業です。'; }
-      else { n.due = day(n.s === 1 ? 1 : 3); m = `続けて正解 ${n.s}/3。次は${n.s === 1 ? '明日' : '3日後'}に出します。`; } }
-    else if (n) m = '次の復習日まで日をあけて、もう一度確かめましょう。';
-  } else { t.miss++; t.last = mine; S.note[id] = { s: 0, due: day() }; delete S.grad[id]; r.bad.push(id); m = '復習ノートに入れました。'; }
+      if (n.s >= 3) { delete S.note[id]; S.grad[id] = 1; m = '3回続けて正解や。ノートから卒業やで！'; }
+      else { n.due = day(n.s === 1 ? 1 : 3); m = `続けて正解 ${n.s}/3。次は${n.s === 1 ? '明日' : '3日後'}に出すで。`; } }
+    else if (n) m = '次の復習日まで日をあけて、もういっぺん確かめよか。';
+  } else { t.miss++; t.last = mine; S.note[id] = { s: 0, due: day() }; delete S.grad[id]; r.bad.push(id); m = '復習ノートに入れといたで。'; }
   r.i++; save();
   if (o) { const a = cur.answer.split('→'); $('how').hidden = $('chk').hidden = true;
     [...$('opts').children].forEach((b, k) => { const c = a.indexOf(opts[k]), hit = pick[c] === k; b.disabled = true; b.className = 'o ' + (hit ? 'hit' : 'miss'); b.insertAdjacentHTML('beforeend', `<small>${hit ? '○' : '× 正しくは' + (c + 1) + '番'}</small>`); }); }
   else [...$('opts').children].forEach((b, k) => { b.disabled = true; if (opts[k] === cur.answer) { b.className = 'hit'; b.prepend('○ '); } else if (k === i) { b.className = 'miss'; b.prepend('× '); } });
-  $('res').textContent = good ? '正解' : '残念、不正解'; $('ex').textContent = cur.explanation; $('nt').textContent = m;
+  $('res').textContent = good ? '正解や！' : '惜しい、不正解や'; $('ex').textContent = cur.explanation; $('nt').textContent = m;
   $('bLuck').hidden = !good; $('bNext').textContent = r.i < r.ids.length ? '次へ' : '結果を見る'; $('fb').hidden = false;
   $('bNext').focus({ preventScroll: true }); $('fb').scrollIntoView({ block: 'nearest' });
 }
@@ -197,7 +177,7 @@ function finish() {
   const r = S.run, bad = r.bad.map(x => by[x]).filter(Boolean);
   $('eH').textContent = `${r.ids.length}問中 ${r.ok}問正解`;
   $('win').hidden = r.ok !== r.ids.length;
-  $('eT').textContent = bad.length ? '間違えた問題は復習ノートに入っています。解説を読んでから、今日のうちにもう一度解いてみましょう。' : '';
+  $('eT').textContent = bad.length ? '間違えた問題は復習ノートに入れといたで。解説を読んで、今日のうちにもういっぺん解いてみ。' : '';
   $('eL').innerHTML = bad.map(item).join(''); S.run = null; save(); show('end');
 }
 $('units').onclick = e => { const b = e.target.closest('button'); if (b) start(Q.filter(q => q.unit === b.dataset.u)); };
@@ -210,14 +190,14 @@ $('bAll').onclick = () => start(noted());
 const top = (list, n) => { const w = q => { const t = S.stat[q.id]; return t ? t.miss / t.n : 2; }; return mix(list).sort((a, b) => w(b) - w(a)).slice(0, n); };
 $('bTen').onclick = () => { const a = top(Q.filter(isOrd), 4); start([...a, ...top(Q.filter(q => !isOrd(q)), 10 - a.length)]); };
 $('bNext').onclick = ask; $('bQuit').onclick = home; $('bHome').onclick = home;
-$('bLuck').onclick = () => { S.note[cur.id] = { s: 0, due: day() }; delete S.grad[cur.id]; save(); $('nt').textContent = '復習ノートに入れました。'; $('bLuck').hidden = true; };
-$('bOut').onclick = async () => { const c = $('code'); c.value = JSON.stringify({ stat: S.stat, note: S.note, grad: S.grad }); c.select(); try { await navigator.clipboard.writeText(c.value); $('ioMsg').textContent = 'コピーしました。'; } catch (e) { $('ioMsg').textContent = '上の文字を全部選んでコピーしてください。'; } };
+$('bLuck').onclick = () => { S.note[cur.id] = { s: 0, due: day() }; delete S.grad[cur.id]; save(); $('nt').textContent = '復習ノートに入れといたで。'; $('bLuck').hidden = true; };
+$('bOut').onclick = async () => { const c = $('code'); c.value = JSON.stringify({ stat: S.stat, note: S.note, grad: S.grad }); c.select(); try { await navigator.clipboard.writeText(c.value); $('ioMsg').textContent = 'コピーしたで。'; } catch (e) { $('ioMsg').textContent = '上の文字を全部選んでコピーしてな。'; } };
 $('bIn').onclick = () => { try { const o = JSON.parse($('code').value); if (!o.stat || !o.note) throw 0;
     const n = clean(o); for (const k in n.note) if (typeof n.note[k]?.due !== 'string') delete n.note[k];
-    S = n; home(); $('ioMsg').textContent = '読みこみました。'; } catch (e) { $('ioMsg').textContent = '記録の文字が正しくありません。全部コピーできているか確かめてください。'; } };
+    S = n; home(); $('ioMsg').textContent = '読みこんだで。'; } catch (e) { $('ioMsg').textContent = '記録の文字がおかしいみたいや。全部コピーできてるか確かめてな。'; } };
 addEventListener('keydown', e => { if (!$('play').hidden && $('fb').hidden && /^[1-9]$/.test(e.key) && opts[e.key - 1]) tap(e.key - 1); });
 fetch(SOURCE).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => { Q = csv(t); if (!Q.length) throw 0; by = Object.fromEntries(Q.map(q => [q.id, q])); $('msg').hidden = true; if (S.run && S.run.i < S.run.ids.length) ask(); else home(); })
-.catch(() => { $('msg').textContent = '問題を読みこめませんでした。index.html と questions.csv が同じ場所にあるか確かめて、ページを開き直してください。'; });
+.catch(() => { $('msg').textContent = '問題を読みこまれへんかったわ。電波を確かめて、ページを開き直してみてな。'; });
 }
 </script>
 </body>
